@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Finca Cantaros Environmental Association | Coto Brus, Costa Rica</title>
+<meta content="A grassroots non-profit in Coto Brus, Costa Rica, dedicated to environmental education and community-based conservation through forest restoration, bird conservancy, and gender equality." name="description"/>
+
+<meta content="Finca Cantaros Environmental Association" property="og:title"/>
+<meta content="Weaving together community, conservation, and canopy in Coto Brus." property="og:description"/>
+<meta content="https://images.pexels.com/photos/6877864/pexels-photo-6877864.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Finca Cantaros Environmental Association" name="twitter:title"/>
+<meta content="Weaving together community, conservation, and canopy in Coto Brus." name="twitter:description"/>
+<meta content="https://images.pexels.com/photos/6877864/pexels-photo-6877864.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" name="twitter:image"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Lato:wght@400;700&amp;family=Lora:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #2F4F4F;
+            --secondary: #8B4513;
+            --accent: #D95D39;
+            --text: #312F2F;
+            --background: #F5F5DC;
+            --muted-background: #E0E0D1;
+
+            --font-heading: 'Lora', serif;
+            --font-body: 'Lato', sans-serif;
+            --font-script: 'Caveat', cursive;
+
+            --container-width: 1100px;
+            --padding-section: 6rem;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"%3E%3Cpath fill="%23E0E0D1" fill-opacity="0.4" d="M1 3h1v1H1V3zm2-2h1v1H3V1z"%3E%3C/path%3E%3C/svg%3E');
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.75rem; }
+        p { margin-bottom: 1rem; max-width: 65ch; }
+        a { color: var(--secondary); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--accent); }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: var(--padding-section) 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-align: center;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        
+        .main-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            padding: 1.5rem 0;
+        }
+        
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .main-nav a {
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            margin-left: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease-out;
+        }
+        
+        .main-nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .mobile-nav-toggle { display: none; }
+
+        
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding-top: 100px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(47, 79, 79, 0.7) 0%, rgba(47, 79, 79, 0.1) 60%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 50%;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-weight: 700;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+            font-size: 4rem;
+        }
+
+        .hero-content .subheadline {
+            font-size: 1.1rem;
+            max-width: 55ch;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        
+        .proof-strip {
+            background-color: var(--muted-background);
+            padding: 1rem 0;
+            border-bottom: 2px solid rgba(47, 79, 79, 0.1);
+        }
+        .proof-strip-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+        .proof-item {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .proof-item strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--secondary);
+            font-weight: 400;
+            margin-bottom: 0.2rem;
+        }
+        .proof-item a { color: var(--primary); }
+        .proof-item a:hover { text-decoration: underline; }
+
+        
+        .paper-section {
+            background-color: var(--background);
+            position: relative;
+            box-shadow: 0 10px 30px -15px rgba(0,0,0,0.2);
+            margin: -5rem auto 0;
+            max-width: 1200px;
+            padding: 4rem;
+            z-index: 5;
+            border: 1px solid #ddd;
+        }
+        
+        .paper-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cfilter id="n" x="0" y="0"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="6" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100" height="100" filter="url(%23n)" opacity="0.07"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .purpose-image-container {
+            position: relative;
+        }
+        .purpose-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+        }
+        .purpose-image-container::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(139, 69, 19, 0.1);
+            z-index: -1;
+            transform: rotate(1deg);
+        }
+
+        
+        .taped-notes-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        .taped-note {
+            background: #fff8e1;
+            padding: 1rem;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            font-family: var(--font-script);
+            font-size: 1.25rem;
+            color: var(--text);
+            line-height: 1.4;
+            flex-basis: 45%;
+        }
+        .taped-note:nth-child(1) { transform: rotate(-2.5deg); }
+        .taped-note:nth-child(2) { transform: rotate(1.5deg); margin-top: 1rem;}
+        .taped-note:nth-child(3) { transform: rotate(3deg); margin-left: -1rem;}
+        .taped-note:nth-child(4) { transform: rotate(-1deg); }
+
+        .taped-note::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            width: 80px;
+            height: 25px;
+            background: rgba(255, 224, 130, 0.5);
+            border-left: 1px solid rgba(0,0,0,0.1);
+            border-right: 1px solid rgba(0,0,0,0.1);
+            transform: translateX(-50%) rotate(2deg);
+        }
+
+        
+        #work { background-color: var(--muted-background); }
+        .section-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+        .section-intro .subtitle {
+            font-family: var(--font-heading);
+            color: var(--secondary);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .program-card {
+            background-color: var(--background);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .program-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .program-content {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+        .program-card:nth-child(2) {
+            margin-top: 2rem;
+        }
+
+        
+        .organic-divider {
+            text-align: center;
+            padding: 3rem 0;
+            overflow: hidden;
+        }
+        .organic-divider svg {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            stroke: var(--primary);
+            stroke-width: 1;
+            fill: none;
+        }
+        
+        
+        .pull-quote-section {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 8rem 0;
+            position: relative;
+        }
+        .pull-quote-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(47, 79, 79, 0.6);
+        }
+        .pull-quote-content {
+            position: relative;
+            text-align: center;
+            color: white;
+            font-family: var(--font-script);
+            font-size: 3rem;
+            line-height: 1.4;
+            max-width: 800px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.15);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease-out;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 3; }
+        .gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; }
+        .gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 3; }
+        .gallery-item:nth-child(4) { grid-column: 6 / 9; grid-row: 2 / 3; }
+
+        
+        #join {
+            background-color: var(--muted-background);
+        }
+        .join-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .join-image {
+            width: 100%;
+            height: auto;
+            box-shadow: -10px 10px 0 var(--background);
+            border: 5px solid var(--secondary);
+        }
+        .join-content ul {
+            list-style: none;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .join-content li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 0.5rem;
+        }
+        .join-content li::before {
+            content: '›';
+            font-weight: bold;
+            color: var(--accent);
+            position: absolute;
+            left: 10px;
+            font-size: 1.5rem;
+            top: -5px;
+        }
+        
+        
+        .contact-form {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            background-color: var(--background);
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: 2px solid var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        
+        .main-footer {
+            background-color: var(--primary);
+            color: rgba(255,255,255,0.8);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .main-footer h4 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .main-footer p {
+            max-width: 100%;
+            margin-bottom: 0.2rem;
+            font-size: 0.9rem;
+        }
+
+        
+        @media (max-width: 1024px) {
+            h1 { font-size: 3rem; }
+            .hero-content { max-width: 60%; }
+            .purpose-grid { grid-template-columns: 1fr; }
+            .purpose-image-container { max-width: 500px; margin: 0 auto 3rem; }
+            .join-wrapper { grid-template-columns: 1fr; }
+            .join-image { margin-top: 2rem; max-width: 500px; }
+            .gallery-grid { grid-auto-rows: 200px; }
+        }
+        
+        @media (max-width: 768px) {
+            :root { --padding-section: 4rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero { min-height: 80vh; }
+            .hero-content { max-width: 100%; text-align: center; }
+            .hero::before { background: rgba(47, 79, 79, 0.6); }
+            .hero-buttons { justify-content: center; }
+            
+            .main-nav { display: none; }
+            .mobile-nav-toggle {
+                display: block;
+                background: none;
+                border: none;
+                cursor: pointer;
+                z-index: 1000;
+            }
+            .mobile-nav-toggle .hamburger {
+                width: 30px;
+                height: 3px;
+                background-color: white;
+                display: block;
+                position: relative;
+                transition: all 0.3s ease;
+            }
+            .mobile-nav-toggle .hamburger::before,
+            .mobile-nav-toggle .hamburger::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                width: 30px;
+                height: 3px;
+                background-color: white;
+                transition: all 0.3s ease;
+            }
+            .mobile-nav-toggle .hamburger::before { top: -8px; }
+            .mobile-nav-toggle .hamburger::after { bottom: -8px; }
+            
+            nav.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0; right: 0;
+                width: 70%;
+                height: 100vh;
+                background: var(--primary);
+                padding-top: 6rem;
+                align-items: center;
+                gap: 2rem;
+            }
+            nav.mobile-open a { color: white; text-shadow: none; font-size: 1.5rem; }
+
+            .proof-strip-content { flex-direction: column; gap: 1rem; }
+            .paper-section { padding: 2rem; margin-top: -3rem; }
+            .taped-notes-container { flex-direction: column; align-items: center; }
+            .taped-note { flex-basis: auto; width: 90%; max-width: 350px; }
+            .program-card:nth-child(2) { margin-top: 0; }
+            .pull-quote-content { font-size: 2rem; }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 200px;
+            }
+            .gallery-item:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; }
+            .gallery-item:nth-child(2) { grid-column: 1 / 2; grid-row: 2 / 3; }
+            .gallery-item:nth-child(3) { grid-column: 1 / 3; grid-row: 3 / 4; }
+            .gallery-item:nth-child(4) { grid-column: 2 / 3; grid-row: 2 / 3; }
+        }
+
+    </style>
+</head>
+<body>
+<header class="main-header">
+<div class="container">
+<a class="logo" href="#">Finca Cantaros EA</a>
+<nav class="main-nav">
+<a href="#about">Our Purpose</a>
+<a href="#work">Our Work</a>
+<a href="#gallery">Gallery</a>
+<a href="#join">Get Involved</a>
+</nav>
+<button aria-label="Menu" class="mobile-nav-toggle">
+<span class="hamburger"></span>
+</button>
+</div>
+</header>
+<main>
+<section class="hero" style="background-image: url('https://images.pexels.com/photos/6877864/pexels-photo-6877864.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940');">
+<div class="container">
+<div class="hero-content">
+<h1 class="fade-in">Restoring the Forests of Coto Brus, Together.</h1>
+<p class="subheadline fade-in" style="transition-delay: 0.2s;">
+                        A grassroots organization in Southern Costa Rica fostering environmental education and community-based conservation through forest restoration, bird conservancy, and gender equality.
+                    </p>
+<div class="hero-buttons fade-in" style="transition-delay: 0.4s;">
+<a class="btn btn-primary" href="#join">Support Our Work</a>
+<a class="btn btn-secondary" href="#work">See Our Programs</a>
+</div>
+</div>
+</div>
+</section>
+<div class="proof-strip">
+<div class="container">
+<div class="proof-strip-content">
+<div class="proof-item">
+<strong>Organization</strong> Finca Cantaros Environmental Association
+                    </div>
+<div class="proof-item">
+<strong>Service Area</strong> Coto Brus, Southern Costa Rica
+                    </div>
+<div class="proof-item">
+<strong>Mailing Address</strong> 506 - 221 ESPLANADE W, NORTH VANCOUVER, BC
+                    </div>
+<div class="proof-item">
+<strong>Contact</strong> <a href="mailto:info@fincacantarosenvironmentalassociation.ca">info@fincacantarosenvironmentalassociation.ca</a>
+</div>
+</div>
+</div>
+</div>
+<section id="about">
+<div class="paper-section fade-in">
+<div class="purpose-grid">
+<div class="purpose-text">
+<h2>Weaving together community, conservation, and canopy.</h2>
+<p>Finca Cantaros Environmental Association (FCEA) is a grassroots non-profit organization based in Coto Brus, Southern Costa Rica. We are dedicated to environmental education and community-based conservation through three interconnected pillars: forest landscape restoration, birds, and gender.</p>
+<p>Our inclusive, intergenerational programming engages women, children, and local communities in hands-on learning and stewardship.</p>
+</div>
+<div class="purpose-image-container">
+<img alt="Community members and children planting tree saplings together." class="purpose-image" height="800" src="https://images.pexels.com/photos/25961227/pexels-photo-25961227.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/>
+</div>
+</div>
+<div class="taped-notes-container">
+<div class="taped-note">Community-Based Conservation Model</div>
+<div class="taped-note">Interconnected Focus: Forests, Birds, and Gender</div>
+<div class="taped-note">Inclusive and Intergenerational Programming</div>
+<div class="taped-note">Hands-On Environmental Education</div>
+</div>
+</div>
+</section>
+<div class="organic-divider">
+<svg preserveaspectratio="xMidYMin meet" viewbox="0 0 800 50">
+<path d="M0,25 Q100,0 200,25 T400,25 T600,25 T800,25"></path>
+<circle cx="150" cy="15" fill="currentColor" r="3"></circle>
+<circle cx="350" cy="35" fill="currentColor" r="2"></circle>
+<circle cx="550" cy="18" fill="currentColor" r="3.5"></circle>
+<circle cx="750" cy="30" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+<section class="section-padding" id="work">
+<div class="container">
+<div class="section-intro fade-in">
+<p class="subtitle">Field Notes</p>
+<h2>Our Work in Action</h2>
+<p>Our work is grounded in three core programs that connect the health of the land with the well-being of its people, creating a resilient future for Coto Brus.</p>
+</div>
+<div class="programs-grid">
+<div class="program-card fade-in">
+<img alt="Hands holding rich soil with a small green sapling ready for planting." height="800" src="https://images.pexels.com/photos/36185281/pexels-photo-36185281.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/>
+<div class="program-content">
+<h3>Forest Landscape Restoration</h3>
+<p>We engage local communities in hands-on reforestation and environmental education to rebuild the natural canopy of Coto Brus.</p>
+</div>
+</div>
+<div class="program-card fade-in" style="transition-delay: 0.2s;">
+<img alt="A colorful Resplendent Quetzal perched on a mossy branch in the cloud forest." height="800" src="https://images.pexels.com/photos/14510481/pexels-photo-14510481.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/>
+<div class="program-content">
+<h3>Bird Conservation</h3>
+<p>Our work includes creating and maintaining a conservatory space, focusing on the protection of bird species through habitat restoration.</p>
+</div>
+</div>
+<div class="program-card fade-in" style="transition-delay: 0.4s;">
+<img alt="Women and children gathered for an outdoor environmental education workshop." height="800" src="https://images.pexels.com/photos/27471164/pexels-photo-27471164.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/>
+<div class="program-content">
+<h3>Gender &amp; Community Programs</h3>
+<p>We facilitate inclusive, intergenerational programming that centers the engagement of women and children in conservation.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="pull-quote-section" style="background-image: url('https://images.pexels.com/photos/20684203/pexels-photo-20684203.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940');">
+<div class="container">
+<blockquote class="pull-quote-content fade-in">
+                    “When you plant a tree, you are planting hope for the future. Here, we plant that hope together, as a community.”
+                </blockquote>
+</div>
+</section>
+<section class="section-padding" id="gallery">
+<div class="container">
+<div class="section-intro fade-in">
+<p class="subtitle">From the Journal</p>
+<h2>The Land and its People</h2>
+<p>A glimpse into the vibrant ecosystem and the dedicated community at the heart of our conservation work in the Coto Brus region.</p>
+</div>
+<div class="gallery-grid fade-in">
+<div class="gallery-item"><img alt="A local Costa Rican woman smiling." height="800" src="https://images.pexels.com/photos/36346461/pexels-photo-36346461.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/></div>
+<div class="gallery-item"><img alt="Vibrant tropical flower with morning dew." height="800" src="https://images.pexels.com/photos/32251179/pexels-photo-32251179.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/></div>
+<div class="gallery-item"><img alt="Volunteers working in a community tree nursery." height="800" src="https://images.pexels.com/photos/28662952/pexels-photo-28662952.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/></div>
+<div class="gallery-item"><img alt="Sunlight filtering through a dense jungle canopy." height="800" src="https://images.pexels.com/photos/16071572/pexels-photo-16071572.png?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=650&amp;w=940" width="1200"/></div>
+</div>
+</div>
+</section>
+<section class="section-padding" id="join">
+<div class="container">
+<div class="join-wrapper">
+<div class="join-content fade-in">
+<p class="subtitle">Join the Effort</p>
+<h2>Become Part of the Story</h2>
+<p>Your support directly fuels our on-the-ground programs, empowering the Coto Brus community to protect and restore their natural heritage. Reach out to learn more about how you can contribute.</p>
+<h4>Contact Us About:</h4>
+<ul>
+<li>Forest Landscape Restoration</li>
+<li>Bird Conservation</li>
+<li>Gender &amp; Community Programs</li>
+<li>General Inquiries &amp; Support</li>
+</ul>
+<h4>What Happens Next:</h4>
+<p style="font-size: 0.9rem;">Send us a message using the form. We'll reply from our main email address to discuss your interest, answer questions about our programs, and confirm the best way to support our mission.</p>
+</div>
+<div class="join-form-wrapper fade-in" style="transition-delay: 0.2s;">
+<form action="mailto:info@fincacantarosenvironmentalassociation.ca" class="contact-form" enctype="text/plain" method="post">
+<input name="name" placeholder="Your Name" required="" type="text"/>
+<input name="email" placeholder="Your Email Address" required="" type="email"/>
+<textarea name="message" placeholder="Your message..." required="" rows="6"></textarea>
+<button class="btn btn-primary" type="submit">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="main-footer">
+<div class="container">
+<h4>Finca Cantaros Environmental Association</h4>
+<p>506 - 221 ESPLANADE W, NORTH VANCOUVER, BC</p>
+<p><a href="mailto:info@fincacantarosenvironmentalassociation.ca">info@fincacantarosenvironmentalassociation.ca</a></p>
+<p style="margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.7;">Copyright © <span id="current-year"></span> Finca Cantaros Environmental Association. All Rights Reserved.</p>
+</div>
+</footer>
+<script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const faders = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.25
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        faders.forEach(fader => {
+            observer.observe(fader);
+        });
+        
+        const navToggle = document.querySelector('.mobile-nav-toggle');
+        const mainNav = document.querySelector('.main-nav');
+        navToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('mobile-open');
+        });
+
+    </script>
+</body>
+</html>
